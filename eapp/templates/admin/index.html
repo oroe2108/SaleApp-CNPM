@@ -1,11 +1,47 @@
 {% extends 'admin/master.html' %}
 
 {% block body %}
+
+{% if current_user.is_authenticated %}
+
+<div class="row">
+  <div class="col-2">
+    <img src="{{ current_user.avt }}" class="img-fluid rounded"/>
+  </div>
+  <div class="col-10">
+    <h4>Chào {{ current_user.username }}!</h4>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-6">
+    <table class="table">
+      <tr>
+        <th>Id</th>
+        <th>Tên sản phẩm</th>
+        <th>Số lượng</th>
+      </tr>
+      {% for s in stats %}
+      <tr>
+        <td>{{ s[0] }}</td>
+        <td>{{ s[1] }}</td>
+        <td>{{ s[2] }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+  <div class="col-6">
+     <canvas id="myChart"></canvas>
+  </div>
+</div>
+
+{% else %}
+
 <h1 class="text-center text-success" >ĐĂNG NHẬP QUẢN TRỊ</h1>
-<form action="/action_page.php">
+<form method="post" action="/login">
   <div class="mb-3 mt-3">
-    <label for="email" class="form-label">Email:</label>
-    <input type="email" class="form-control" id="email" placeholder="Enter email" name="email">
+    <label for="username" class="form-label">Username:</label>
+    <input type="text" class="form-control" id="username" placeholder="Enter username" name="username">
   </div>
   <div class="mb-3">
     <label for="pwd" class="form-label">Password:</label>
@@ -13,4 +49,46 @@
   </div>
   <button type="submit" class="btn btn-primary">Submit</button>
 </form>
+
+{% endif %}
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  let data = [];
+  let labels = [];
+
+  {% for s in stats %}
+    data.push({{ s[2] }})
+    labels.push('{{ s[1] }}')
+  {% endfor %}
+
+  window.onload = function() {
+
+    const ctx = document.getElementById('myChart');
+
+    new Chart(ctx, {
+      type: 'pie',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: '# Số lượng',
+          data: data,
+          borderWidth: 1
+        }]
+      },
+      options: {
+        scales: {
+          y: {
+            beginAtZero: true
+          }
+        }
+      }
+    });
+
+  }
+
+</script>
+
+
 {% endblock %}

@@ -4,7 +4,7 @@
 
 {% block content %}
 <h1 class="texet-center text-success ">ĐĂNG NHẬP</h1>
-<form method="post" action="/login">
+<form method="post" action="/login?next=/">
     <div class="form-floating mb-3 mt-3">
         <input type="text" class="form-control" id="username" placeholder="Tên đăng nhập..." name="username">
         <label for="username">Tên đăng nhập</label>
@@ -15,6 +15,6 @@
         <label for="password">Mật khẩu</label>
     </div>
 
-    <button class="btn btn-danger">Đăng nhập</button>
+    <button type="submit" class="btn btn-primary">Đăng nhập</button>
 </form>
 {% endblock %}
