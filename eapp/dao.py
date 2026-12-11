@@ -35,6 +35,9 @@ def count_products_by_cate():
     return (db.session.query(Category.id, Category.name, func.count (Product.id))
             .join(Product, Product.category_id==Category.id, isouter=True).group_by(Category.id).all())
 
+def add_user(name, username, password, avatar):
+    pass
+
 if __name__ == '__main__':
     with app.app_context():
         print(count_products_by_cate())

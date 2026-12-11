@@ -39,6 +39,22 @@ def login_process():
 def register_view():
     return render_template('register.html')
 
+@app.route('/register', methods=['post'])
+def register_process():
+    password = request.form.get('password')
+    confirm = request.form.get('confirm')
+
+    err_msg = ' '
+    if not password or not confirm or password != confirm:
+        err_msg = 'Mật khẩu KHÔNG KHỚP!!!'
+    else:
+        dao.add_user() #Xu ly sau
+
+        return redirect('/login')
+
+    return render_template('register.html', err_msg=err_msg)
+
+
 @app.route('/logout')
 def logout_view():
     logout_user()
